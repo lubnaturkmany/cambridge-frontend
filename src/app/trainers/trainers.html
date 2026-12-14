@@ -1,0 +1,54 @@
+        <section id="trainers" class="trainers-section">
+            <h2>Our Accredited Trainers</h2>
+
+            <p class="section-description">
+                Meet our active and accredited professional trainers.
+            </p>
+
+            <div class="search-wrapper">
+    <span class="search-icon">⌕</span>
+
+    <input
+        type="text"
+        id="trainer-search"
+        class="search-input"
+        placeholder="Search trainers..."
+        (input)="onSearch($event)"
+    >
+</div>
+
+            @if (activeTrainers.length > 0) {
+              <div class="trainers-container">
+                @for (trainer of activeTrainers; track trainer.id) {
+                  <div class="trainer-card">
+                    <h3>{{ trainer.name }}</h3>
+                    <p>
+                      Specialization:
+                        {{ trainer.specialization }}
+                    </p>
+
+                    <p>
+                        Training Center:
+                        {{ trainer.trainingCenterName }}
+                    </p>
+
+                    <p>
+                        Accreditation Status:
+                        <span class="status">
+                            {{ trainer.accreditationStatus }}
+                        </span>
+                    </p>
+
+                    <p class="accreditation-date">
+                        Accreditation Date:
+                        {{ trainer.accreditationDate }}
+                    </p>
+                </div>
+            }
+        </div>
+    } @else {
+        <p class="no-trainers-message">
+            No accredited trainers available.
+        </p>
+    }
+        </section>

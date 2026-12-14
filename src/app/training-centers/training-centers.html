@@ -1,0 +1,56 @@
+        <section id="training-center" class="centers-section">
+            <h2>Accredited Training Centers</h2>
+
+            <p class="section-description">
+                Explore our active and accredited training centers.
+            </p>
+
+            <div class="search-wrapper">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="text"
+                    id="center-search"
+                    class="search-input"
+                    placeholder="Search training centers..."
+                    (input)="onSearch($event)"
+                >
+            </div>
+
+            @if (activeCenters.length > 0){
+              <div id="centers-container" class="centers-container">
+
+              @for ( center of activeCenters; track center.id){
+                <div class="center-card">
+                  <h3>{{ center.name }}</h3>
+
+                  <p>
+                    Location:
+                    {{ center.location}}
+                  </p>
+
+                  <p class="center-description">
+                    {{ center.description }}
+                  </p>
+
+                  <p>
+                    <span class="status">
+                      {{center.accreditationStatus}}
+                    </span>
+                  </p>
+
+                  <p class="accreditation-date">
+                    Accreditation Date:
+                    {{ center.accreditationDate}}
+                  </p>
+
+                </div>
+              }
+            </div>
+
+            } @else {
+              <p class="no-centers-message">
+                No accredited training centers available.
+              </p>
+            }
+
+        </section>

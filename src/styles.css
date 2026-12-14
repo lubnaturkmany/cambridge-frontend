@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+    --primary-color: #A9C5A9;
+    --secondary-color: #C5DCC5;
+    --light-green: #DDEBDD;
+    --background-color: #eaece8;
+    --light-gray: #c4e9b1;
+    --dark-green: #405544;
+    --text-color: #35533a;
+    --white: #FFFFFF;
+}
+html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
+}
+body{
+    overflow-x: hidden;
+    line-height: 1.6;
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+}
+
+
+

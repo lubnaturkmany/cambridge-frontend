@@ -1,0 +1,23 @@
+.footer{
+    padding: 22px 20px;
+    box-sizing: border-box;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border-top: 4px solid var(--light-gray);
+    text-align: center;
+}
+.footer p{
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 18px 5%;
+    }
+    .footer p {
+      font-size: 13px;
+    }
+}
