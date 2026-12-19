@@ -1,0 +1,43 @@
+<header class="admin-header">
+  <div class="admin-brand">
+    <h2>Cambridge</h2>
+    <p>Admin Portal</p>
+  </div>
+
+  <nav class="admin-nav">
+    <a
+    routerLink="/admin"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    >
+    <span>⌂</span>
+    Dashboard
+    </a>
+
+      <a
+      routerLink="/admin/centers"
+      routerLinkActive="active"
+      >
+      <span>▦</span>
+      Manage Training Centers
+      </a>
+
+      <a
+      routerLink="/admin/trainers"
+      routerLinkActive="active"
+      >
+      <span>♙</span>
+      Manage Trainers
+      </a>
+    </nav>
+
+    <a routerLink="/" class="back-link">
+      <span>↗</span> Public Website
+    </a>
+
+  </header>
+
+  <main class="admin-content">
+    <router-outlet></router-outlet>
+  </main>
+

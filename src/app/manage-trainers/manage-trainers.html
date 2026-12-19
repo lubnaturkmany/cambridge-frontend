@@ -1,0 +1,189 @@
+<section class="manage-section">
+  <div class="page-heading">
+    <p class="eyebrow">CAMBRIDGE ADMINISTRATION</p>
+    <h1>Manage Trainers</h1>
+    <p class="welcome-text">
+      Add, edit and manage trainer accreditations.
+    </p>
+  </div>
+
+  @if (showForm) {
+    <div class="form-container">
+      <div class="form-heading">
+        <h2>
+          {{ isEditing ? 'Edit Trainer ' : 'Add Trainer'}}
+        </h2>
+        <button type="button" class="close-button" (click)="closeForm()">
+          ×
+        </button>
+      </div>
+
+      <form id="trainer-form" [formGroup]="trainerForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Trainer Name</label>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Enter trainer name"
+            />
+
+            @if (hasError('name')) {
+              <small class="error-message">Trainer name is required.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="specialization">Specialization</label>
+            <input
+              id="specialization"
+              type="text"
+              formControlName="specialization"
+              placeholder="Enter specialization"
+            />
+
+            @if (hasError('specialization')) {
+              <small class="error-message">Specialization is required.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="center">Training Center</label>
+            <select id="center" formControlName="trainingCenterId">
+              <option value="">Select Training Center</option>
+              @for (center of centers(); track center.id) {
+                <option [value]="center.id">
+                  {{ center.name }}
+                </option>
+              }
+            </select>
+
+            @if (hasError('trainingCenterId')) {
+              <small class="error-message">
+                @if (trainerForm.get('trainingCenterId')?.hasError('invalidCenter')) {
+                  Selected training center does not exist.
+                } @else {
+                  Please select a training center.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="status">Accreditations Status</label>
+            <select id="status" formControlName="accreditationStatus">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+
+            @if (hasError('accreditationStatus')) {
+              <small class="error-message">Status is required.</small>
+            }
+          </div>
+          <div class="form-group">
+            <label for="date">Accreditations Date</label>
+            <input
+              id="date"
+              type="date"
+              formControlName="accreditationDate"
+            />
+
+            @if (hasError('accreditationDate')) {
+              <small class="error-message">Accreditation date is required.</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeForm()"
+          >
+          Cancel
+          </button>
+
+          <button type="submit" class="save-button">
+            {{ isEditing ? 'Save Changes ' : ' Add Trainer '}}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="table-container">
+    <div class="table-heading">
+      <div class="table-title">
+        <h2>Trainers</h2>
+        <span>{{ trainers().length}} Trainers</span>
+      </div>
+
+      <button class="add-button" (click)="openAddForm()">
+        + Add Trainer
+      </button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Trainer ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Training Center</th>
+            <th>Status</th>
+            <th>Accreditation Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (trainer of trainers(); track trainer.id) {
+            <tr>
+              <td>#{{ trainer.id }}</td>
+              <td class="trainer-name">
+                {{ trainer.name}}
+              </td>
+              <td>{{ trainer.specialization}}</td>
+              <td>
+                {{ getCenterName(trainer.trainingCenterId)}}
+              </td>
+              <td>
+                <span
+                class="status-badge"
+                [class.active-status]="trainer.accreditationStatus === 'Active'"
+                [class.inactive-status]="trainer.accreditationStatus === 'Inactive'">
+                {{ trainer.accreditationStatus}}
+                </span>
+              </td>
+              <td>{{ trainer.accreditationDate }}</td>
+              <td>
+                <div class="action-buttons">
+                <button
+                class="edit-button"
+                (click)="editTrainer(trainer)">
+                Edit
+                </button>
+
+                <button
+                class="withdraw-button"
+                [disabled]="trainer.accreditationStatus === 'Inactive'"
+                (click)="withdrawTrainer(trainer)">
+                Withdraw
+                </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty-message">
+              No trainers available.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

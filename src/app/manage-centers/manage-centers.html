@@ -1,0 +1,185 @@
+
+<section class="manage-section">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">CAMBRIDGE ADMINISTRATION</p>
+      <h1>Manage Training Centers</h1>
+      <p class="welcome-text">
+        Add, edit and manage training center accreditations.
+      </p>
+    </div>
+  </div>
+
+  @if (showForm) {
+    <div class="form-container">
+      <div class="form-heading">
+        <h2>
+          {{ isEditing ? 'Edit Training Center' : 'Add Training Center' }}
+        </h2>
+        <button type="button" class="close-button" (click)="closeForm()">
+          ×
+        </button>
+      </div>
+
+      <form id="center-form" [formGroup]="centerForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Center Name</label>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Enter center name"
+            />
+            @if (hasError('name')) {
+              <small class="error-message">
+                Center name is required.
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input
+              id="location"
+              type="text"
+              formControlName="location"
+              placeholder="Enter location"
+            />
+            @if (hasError('location')) {
+              <small class="error-message">
+                Location is required.
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="status">Accreditation Status</label>
+            <select id="status" formControlName="accreditationStatus">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+            @if (hasError('accreditationStatus')) {
+              <small class="error-message">
+                Accreditation status is required.
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="date">Accreditation Date</label>
+            <input
+              id="date"
+              type="date"
+              formControlName="accreditationDate"
+            />
+            @if (hasError('accreditationDate')) {
+              <small class="error-message">
+                Accreditation date is required.
+              </small>
+            }
+          </div>
+
+          <div class="form-group full-width">
+            <label for="description">Description</label>
+            <textarea
+              id="description"
+              formControlName="description"
+              rows="4"
+              placeholder="Enter center description"
+            ></textarea>
+            @if (hasError('description')) {
+              <small class="error-message">
+                Description is required.
+              </small>
+            }
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="closeForm()">
+            Cancel
+          </button>
+          <button type="submit" class="save-button">
+            {{ isEditing ? 'Save Changes' : 'Add Training Center' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="table-container">
+    <div class="table-heading">
+      <div class="table-title">
+        <h2>Training Centers</h2>
+        <span>{{ centers().length }} Centers</span>
+      </div>
+      <button class="add-button" (click)="openAddForm()">
+        + Add Training Center
+      </button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Center ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Accreditation Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (center of centers(); track center.id) {
+            <tr>
+              <td>#{{ center.id }}</td>
+              <td class="center-name">
+                {{ center.name }}
+              </td>
+
+              <td>{{ center.location }}</td>
+              <td>
+                <span
+                  class="status-badge"
+                  [class.active-status]="center.accreditationStatus === 'Active'"
+                  [class.inactive-status]="center.accreditationStatus === 'Inactive'"
+                >
+                  {{ center.accreditationStatus }}
+                </span>
+              </td>
+
+              <td>{{ center.accreditationDate }}</td>
+              <td>
+                <div class="action-buttons">
+                  <button
+                    class="edit-button"
+                    (click)="editCenter(center)"
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    class="withdraw-button"
+                    [disabled]="center.accreditationStatus === 'Inactive'"
+                    (click)="withdrawCenter(center)"
+                  >
+                    Withdraw
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty-message">
+                No training centers available.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

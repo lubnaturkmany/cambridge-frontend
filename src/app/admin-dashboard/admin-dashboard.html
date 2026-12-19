@@ -1,0 +1,84 @@
+<section class="dashboard-section">
+<div class="dashboard-heading">
+  <div>
+    <p class="eyebrow">CAMBRIDGE ADMINSTRATION</p>
+    <h1>Dashboard Overview</h1>
+    <p class="welcome-text">
+      Welcome back! Here's an overview of your accreditation system.
+    </p>
+  </div>
+</div>
+
+<section class="statistics-section">
+  <div class="section-heading">
+    <div class="section-icon">▦</div>
+    <h2>Training Centers</h2>
+  </div>
+
+  <div class="statistics-container">
+    <div class="stat-card total-card">
+      <div class="stat-top">
+        <div class="stat-icon">▦</div>
+        <span class="stat-category">ALL CENTERS</span>
+      </div>
+      <p class="stat-number">{{ totalCenters() }}</p>
+      <h3>Total Training Centers</h3>
+    </div>
+
+    <div class="stat-card active-card">
+      <div class="stat-top">
+        <div class="stat-icon">✓</div>
+        <span class="stat-category">APPROVED</span>
+      </div>
+      <p class="stat-number">{{ activeCenters() }}</p>
+      <h3>Active Centers</h3>
+    </div>
+
+    <div class="stat-card inactive-card">
+      <div class="stat-top">
+        <div class="stat-icon">−</div>
+        <span class="stat-category">WITHDRAWN</span>
+      </div>
+      <p class="stat-number">{{ inactiveCenters() }}</p>
+      <h3>Inactive Centers</h3>
+    </div>
+  </div>
+</section>
+
+<section class="statistics-section">
+  <div class="section-heading">
+    <div class="section-icon">♙</div>
+    <h2>Trainers</h2>
+  </div>
+
+  <div class="statistics-container">
+    <div class="stat-card total-card">
+      <div class="stat-top">
+        <div class="stat-icon">♙</div>
+        <span class="stat-category">ALL TRAINERS</span>
+      </div>
+      <p class="stat-number">{{ totalTrainers() }}</p>
+      <h3>Total Trainers</h3>
+    </div>
+
+    <div class="stat-card active-card">
+      <div class="stat-top">
+        <div class="stat-icon">✓</div>
+        <span class="stat-category">APPROVED</span>
+      </div>
+      <p class="stat-number">{{ activeTrainers() }}</p>
+      <h3>Active Trainers</h3>
+    </div>
+
+    <div class="stat-card inactive-card">
+      <div class="stat-top">
+        <div class="stat-icon">−</div>
+        <span class="stat-category">WITHDRAWN</span>
+      </div>
+      <p class="stat-number">{{ inactiveTrainers() }}</p>
+      <h3>Inactive Trainers</h3>
+    </div>
+  </div>
+</section>
+</section>
+

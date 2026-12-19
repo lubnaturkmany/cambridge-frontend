@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TrainingCenter } from '../models/training-center';
 import { trainingCenters } from '../data/training-centers';
+import { TrainingCenterService } from '../services/training-center';
 
 @Component({
   selector: 'app-training-centers',
@@ -9,18 +10,18 @@ import { trainingCenters } from '../data/training-centers';
   styleUrl: './training-centers.css',
 })
 export class TrainingCenters {
-  centers: TrainingCenter[]= trainingCenters;
-  searchTerm: string = ' ';
+  private centerService = inject(TrainingCenterService);
+  centers = this.centerService.publiclyAccreditedCenters;
+  searchTerm: string = '';
   onSearch(event: Event): void{
     const input = event.target as   HTMLInputElement;
     this.searchTerm = input.value;
   }
 
   get activeCenters(): TrainingCenter[] {
-    return this.centers.filter(
+    return this.centers().filter(
       center => center.accreditationStatus ==='Active' &&
       center.name.toLowerCase().includes(this.searchTerm.trim().toLowerCase())
     );
   }
-
 }

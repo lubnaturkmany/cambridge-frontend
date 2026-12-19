@@ -1,9 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Trainer } from '../models/trainer';
-import { TrainingCenter } from '../models/training-center';
-
-import { trainers } from '../data/trainers';
-import { trainingCenters } from '../data/training-centers';
+import { TrainingCenterService } from '../services/training-center';
+import { TrainerService } from '../services/trainer';
 
 interface TrainerWithCenter extends Trainer {
   trainingCenterName: string;
@@ -18,8 +16,8 @@ interface TrainerWithCenter extends Trainer {
 })
 
 export class Trainers {
-  allTrainers: Trainer[] = trainers;
-  allCenters: TrainingCenter[] = trainingCenters;
+  private trainerService = inject(TrainerService);
+  private trainingCenterService = inject(TrainingCenterService);
 
   searchTerm: string = ' ';
   onSearch(event: Event): void{
@@ -28,24 +26,29 @@ export class Trainers {
   }
 
   get activeTrainers(): TrainerWithCenter[] {
-    return this.allTrainers
-      .filter(trainer => trainer.accreditationStatus === 'Active')
-      .map(trainer => {
-        const center = this.allCenters.find(
-          center => center.id === trainer.trainingCenterId
-        );
+    const activeCenters = this.trainingCenterService
+    .publiclyAccreditedCenters();
 
-        return {
-          ...trainer,
-          trainingCenterName: center?.name ?? '',
-          centerIsActive: center?.accreditationStatus === 'Active'
-        };
-      })
-      .filter(trainer =>
-        trainer.centerIsActive &&
-        trainer.name.toLowerCase().includes(
-          this.searchTerm.trim().toLowerCase()
-        )
+    const accreditedTrainers = this.trainerService
+    .getPubliclyAccreditedTrainers();
+
+    return accreditedTrainers
+    .map(trainer => {
+      const center = activeCenters.find(
+        center => center.id === trainer.trainingCenterId
       );
+
+      return {
+        ...trainer,
+        trainingCenterName: center?.name??'',
+        centerIsActive:!!center
+      };
+    })
+    .filter(trainer =>
+      trainer.centerIsActive &&
+      trainer.name.toLowerCase().includes(
+        this.searchTerm.trim().toLowerCase()
+      )
+    );
   }
 }
