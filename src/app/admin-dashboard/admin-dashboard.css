@@ -5,7 +5,7 @@
 .dashboard-section {
   max-width: 1250px;
   margin: 0 auto;
-  padding: 45px 6% 65px;
+  padding: 70px 6% 65px;
 }
 .dashboard-heading {
   display: flex;
@@ -65,6 +65,7 @@
 }
 .stat-card {
   color: #FFFFFF;
+  background-color: #f2faee;
   padding: 25px;
   border: 1px solid #D5E1D3;
   border-radius: 12px;

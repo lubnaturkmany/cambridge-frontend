@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
 import {
   FormGroup,
   FormControl,
@@ -8,6 +8,7 @@ import {
 
 import { TrainingCenter } from '../models/training-center';
 import { TrainingCenterService } from '../services/training-center';
+import { FormField } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-manage-centers',
@@ -18,6 +19,17 @@ import { TrainingCenterService } from '../services/training-center';
 export class ManageCenters {
   private centerService = inject(TrainingCenterService);
   centers = this.centerService.centers;
+  activeCenters = computed(() =>
+    this.centers().filter(
+      center => center.accreditationStatus === 'Active'
+    ).length
+  );
+  inactiveCenters = computed(() =>
+    this.centers().filter(
+      center => center.accreditationStatus === 'Inactive'
+    ).length
+  );
+
   showForm = false;
   isEditing = false;
   editingID: number | null = null;
@@ -50,7 +62,6 @@ export class ManageCenters {
       accreditationDate: ''
     });
     this.showForm = true;
-    this.scrollToForm();
   }
   editCenter(center: TrainingCenter): void{
     this.isEditing = true;
@@ -63,7 +74,6 @@ export class ManageCenters {
       accreditationDate: center.accreditationDate
     });
     this.showForm = true;
-    this.scrollToForm();
   }
 
   onSubmit(): void{
@@ -118,13 +128,4 @@ export class ManageCenters {
       accreditationDate: ''
     });
   }
-
-  scrollToForm(): void {
-  setTimeout(() => {
-    document.getElementById('center-form')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-  }, 0);
-}
 }

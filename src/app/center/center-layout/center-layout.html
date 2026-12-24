@@ -1,0 +1,50 @@
+<div class="center-portal">
+  <nav class="center-navbar">
+    <div class="brand">
+      <h2>Cambridge</h2>
+      <p>Training Center Portal</p>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/center" routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact:true }">
+        Dashboard
+      </a>
+      <a routerLink="/center/students" routerLinkActive="active">
+        Students
+      </a>
+      <a routerLink="/center/courses" routerLinkActive="active">
+        Courses
+      </a>
+      <a routerLink="/center/trainers" routerLinkActive="active">
+        Trainers
+      </a>
+    </div>
+
+    <div class="center-selector">
+    <label for="centerSelect">Selected Center</label>
+    <select
+      id="centerSelect"
+      [value]="selectedCenterId() ?? ''"
+      (change)="onCenterChange($event)"
+    >
+    @for (center of centers(); track center.id) {
+      <option [value]="center.id">
+        {{ center.name }}
+      </option>
+    }
+    </select>
+  </div>
+  </nav>
+
+  @if (selectedCenter(); as center ) {
+    <div class="selected-center-info">
+      <span>Currently Managing:</span>
+      <strong>{{ center.name}}</strong>
+      <span>{{ center.location }}</span>
+    </div>
+  }
+
+  <main class="center-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

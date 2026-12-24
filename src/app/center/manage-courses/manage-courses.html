@@ -1,0 +1,295 @@
+<div class="courses-page">
+  @if (selectedCenter(); as center) {
+    <div class="page-header">
+      <div>
+        <h1>Manage Courses</h1>
+        <p>Manage courses offered by {{ center.name }}</p>
+      </div>
+
+      <button
+        class="add-btn"
+        type="button"
+        (click)="openAddForm()">
+        + Add Course
+      </button>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search courses by title..."
+        [value]="searchTerm()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    @if (showForm()) {
+      <div class="drawer-overlay">
+        <div
+          class="drawer-backdrop"
+          (click)="cancelForm()">
+        </div>
+        <aside class="side-drawer">
+          <div class="drawer-header">
+            <div>
+              <h2>
+                {{ editingCourseId() !== null
+                  ? 'Edit Course'
+                  : 'Add New Course' }}
+              </h2>
+              <p>
+                {{ editingCourseId() !== null
+                  ? 'Update course information.'
+                  : 'Enter the course information below.' }}
+              </p>
+            </div>
+
+            <button
+              class="close-btn"
+              type="button"
+              (click)="cancelForm()"
+              aria-label="Close form">
+              &times;
+            </button>
+          </div>
+          <div class="drawer-content">
+            <form
+              [formGroup]="courseForm"
+              (ngSubmit)="saveCourse()">
+              <div class="form-group">
+                <label for="title">Course Title</label>
+                <input
+                  id="title"
+                  type="text"
+                  formControlName="title"
+                  placeholder="Enter course title"
+                />
+                @if (
+                  courseForm.controls.title.touched &&
+                  courseForm.controls.title.hasError('required')
+                ) {
+                  <small class="error-message">
+                    Course title is required.
+                  </small>
+                }
+              </div>
+              <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                  id="description"
+                  rows="3"
+                  formControlName="description"
+                  placeholder="Enter course description">
+                </textarea>
+                @if (
+                  courseForm.controls.description.touched &&
+                  courseForm.controls.description.hasError('required')
+                ) {
+                  <small class="error-message">
+                    Description is required.
+                  </small>
+                }
+              </div>
+              <div class="form-group">
+                <label for="trainerId">Associated Trainer</label>
+                <select
+                  id="trainerId"
+                  formControlName="trainerId">
+                  <option [ngValue]="0" disabled>
+                    Select a trainer
+                  </option>
+                  @for (
+                    trainer of availableTrainers();
+                    track trainer.id
+                  ) {
+                    <option [ngValue]="trainer.id">
+                      {{ trainer.name }} - {{ trainer.specialization }}
+                    </option>
+                  }
+                </select>
+                @if (availableTrainers().length === 0) {
+                  <small class="error-message">
+                    No trainers are available for this center.
+                  </small>
+                }
+                @if (
+                  courseForm.controls.trainerId.touched &&
+                  courseForm.controls.trainerId.hasError('min')
+                ) {
+                  <small class="error-message">
+                    Please select a trainer.
+                  </small>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="trainingHours">Training Hours</label>
+                <input
+                  id="trainingHours"
+                  type="number"
+                  min="1"
+                  formControlName="trainingHours"
+                  placeholder="Enter training hours"
+                />
+                @if (
+                  courseForm.controls.trainingHours.touched &&
+                  courseForm.controls.trainingHours.hasError('required')
+                ) {
+                  <small class="error-message">
+                    Training hours are required.
+                  </small>
+                }
+                @if (
+                  courseForm.controls.trainingHours.touched &&
+                  courseForm.controls.trainingHours.hasError('min')
+                ) {
+                  <small class="error-message">
+                    Training hours must be greater than zero.
+                  </small>
+                }
+              </div>
+
+              <div class="date-fields">
+                <div class="form-group">
+                  <label for="startDate">Start Date</label>
+                  <input
+                    id="startDate"
+                    type="date"
+                    formControlName="startDate"
+                  />
+                  @if (
+                    courseForm.controls.startDate.touched &&
+                    courseForm.controls.startDate.hasError('required')
+                  ) {
+                    <small class="error-message">
+                      Start date is required.
+                    </small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="endDate">End Date</label>
+                  <input
+                    id="endDate"
+                    type="date"
+                    formControlName="endDate"
+                  />
+                  @if (
+                    courseForm.controls.endDate.touched &&
+                    courseForm.controls.endDate.hasError('required')
+                  ) {
+                    <small class="error-message">
+                      End date is required.
+                    </small>
+                  }
+                </div>
+              </div>
+              @if (
+                courseForm.hasError('invalidDateOrder') &&
+                courseForm.controls.startDate.touched &&
+                courseForm.controls.endDate.touched
+              ) {
+                <small class="error-message date-error">
+                  End date cannot be earlier than start date.
+                </small>
+              }
+              @if (errorMessage()) {
+                <p class="error-message form-error">
+                  {{ errorMessage() }}
+                </p>
+              }
+            </form>
+          </div>
+
+          <div class="drawer-actions">
+            <button
+              class="cancel-btn"
+              type="button"
+              (click)="cancelForm()">
+              Cancel
+            </button>
+
+            <button
+              class="save-btn"
+              type="button"
+              (click)="saveCourse()">
+              {{ editingCourseId() !== null
+                ? 'Update Course'
+                : 'Save Course' }}
+            </button>
+          </div>
+        </aside>
+      </div>
+    }
+
+    <div class="table-card">
+      <div class="table-header">
+        <h2>Courses List</h2>
+        <span>
+          {{ filteredCourses().length }} Courses
+        </span>
+      </div>
+      @if (filteredCourses().length > 0) {
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Course ID</th>
+                <th>Course Title</th>
+                <th>Associated Trainer</th>
+                <th>Training Hours</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (course of filteredCourses(); track course.id) {
+                <tr>
+                  <td>{{ course.id }}</td>
+                  <td>{{ course.title }}</td>
+                  <td>
+                    {{ getTrainerName(course.trainerId) }}
+                  </td>
+                  <td>{{ course.trainingHours }}</td>
+                  <td>{{ course.startDate }}</td>
+                  <td>{{ course.endDate }}</td>
+                  <td class="actions">
+                    <button
+                      class="edit-btn"
+                      type="button"
+                      (click)="editCourse(course)">
+                      Edit
+                    </button>
+
+                    <button
+                      class="delete-btn"
+                      type="button"
+                      (click)="removeCourse(course)">
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="empty-state">
+          @if (searchTerm().trim()) {
+            <p>No courses found matching your search.</p>
+          } @else {
+            <p>No courses registered at this center yet.</p>
+          }
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state no-center">
+      <h2>No Training Center Selected</h2>
+      <p>
+        Please select a training center from the navigation bar.
+      </p>
+    </div>
+  }
+</div>

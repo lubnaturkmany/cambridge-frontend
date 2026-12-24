@@ -29,6 +29,13 @@ export class TrainerService {
     );
   });
 
+  private valiidateTrainerCenter(centerId: number): void {
+    const center = this.trainingCenterService.findCenterById(centerId);
+    if (!center) {
+      throw new Error('Training center does not exist.')
+    }
+  }
+
   // get all trainers
   getAllTrainers(): Trainer[] {
     return this.trainers();
@@ -38,6 +45,12 @@ export class TrainerService {
     return this.publiclyAccreditedTrainers();
   }
 
+  getTrainersByCenter(centerId: number): Trainer[] {
+  return this.trainers().filter(
+    trainer => trainer.trainingCenterId === centerId
+  );
+}
+
   // find trainer by ID
   findTrainerById(id: number): Trainer | undefined {
     return this.trainers().find(trainer => trainer.id === id);
@@ -45,6 +58,7 @@ export class TrainerService {
 
   // add trainer
   addTrainer(trainer: Trainer): void {
+    this.valiidateTrainerCenter(trainer.trainingCenterId);
     this.trainersState.update(trainers => [
       ...trainers,
       trainer
@@ -53,6 +67,7 @@ export class TrainerService {
 
   // update trainer
   updateTrainer(id: number, updateTrainer: Trainer): void {
+    this.valiidateTrainerCenter(updateTrainer.trainingCenterId);
     this.trainersState.update(trainers =>
       trainers.map(trainer =>
         trainer.id === id ? updateTrainer : trainer

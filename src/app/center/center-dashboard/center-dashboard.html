@@ -1,0 +1,129 @@
+<div class="dashboard-page">
+  @if (selectedCenter(); as center) {
+    <div class="dashboard-header">
+      <span class="welcome-label">CENTER PORTAL</span>
+      <h1>Welcome to Your Dashboard</h1>
+      <p>Manage your training center and monitor its activities.</p>
+    </div>
+
+    <section class="center-info-card">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">CENTER INFORMATION</span>
+          <h2>{{ center.name }}</h2>
+        </div>
+
+        <span
+          class="status-badge"
+          [class.active-status]="center.accreditationStatus === 'Active'"
+          [class.inactive-status]="center.accreditationStatus !== 'Active'"
+        >
+          {{ center.accreditationStatus }}
+        </span>
+      </div>
+
+      <div class="center-details">
+        <div class="detail-item">
+          <span class="detail-label">Location</span>
+          <p>{{ center.location }}</p>
+        </div>
+
+        <div class="detail-item description-item">
+          <span class="detail-label">Description</span>
+          <p>{{ center.description }}</p>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Accreditation Status</span>
+          <p>{{ center.accreditationStatus }}</p>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Accreditation Date</span>
+          <p>{{ center.accreditationDate }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="statistics-section">
+      <div class="section-title">
+        <span class="section-label">OVERVIEW</span>
+        <h2>Center Statistics</h2>
+        <p>A summary of your training center activities.</p>
+      </div>
+
+      <div class="statistics-grid">
+        <div class="stat-card">
+          <div class="stat-icon">01</div>
+          <div>
+            <p>Total Students</p>
+            <h3>{{ totalStudents() }}</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">02</div>
+          <div>
+            <p>Total Courses</p>
+            <h3>{{ totalCourses() }}</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">03</div>
+          <div>
+            <p>Associated Trainers</p>
+            <h3>{{ totalTrainers() }}</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="navigation-section">
+      <div class="section-title">
+        <span class="section-label">QUICK ACCESS</span>
+        <h2>Manage Your Center</h2>
+        <p>Choose a section to manage its information.</p>
+      </div>
+
+      <div class="navigation-grid">
+        <a routerLink="/center/students" class="navigation-card">
+          <div class="navigation-icon">S</div>
+          <div class="navigation-text">
+            <h3>Manage Students</h3>
+            <p>View, add, edit and remove students.</p>
+          </div>
+          <span class="navigation-arrow">→</span>
+        </a>
+
+        <a routerLink="/center/courses" class="navigation-card">
+          <div class="navigation-icon">C</div>
+          <div class="navigation-text">
+            <h3>Manage Courses</h3>
+            <p>Organize courses and assign trainers.</p>
+          </div>
+          <span class="navigation-arrow">→</span>
+        </a>
+
+        <a routerLink="/center/trainers" class="navigation-card">
+          <div class="navigation-icon">T</div>
+          <div class="navigation-text">
+            <h3>Associated Trainers</h3>
+            <p>View trainers associated with your center.</p>
+          </div>
+          <span class="navigation-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+  } @else {
+    <div class="no-center-message">
+      <div class="message-icon">!</div>
+      <h2>No Training Center Selected</h2>
+      <p>
+        Please select a training center from the navigation bar
+        to view its dashboard.
+      </p>
+    </div>
+  }
+</div>

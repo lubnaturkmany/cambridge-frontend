@@ -1,0 +1,47 @@
+<section class="trainers-page">
+  <div class="page-header">
+    <div>
+      <h2>Associated Trainers</h2>
+      <p>View all trainers associated with your training center.</p>
+    </div>
+  </div>
+  @if (selectedCenterId() === null) {
+    <div class="empty-state">
+      <h3>No Training Center Selected</h3>
+      <p>Please select a training center to view its trainers.</p>
+    </div>
+  } @else if (associatedTrainers().length === 0) {
+    <div class="empty-state">
+      <h3>No Trainers Found</h3>
+      <p>There are currently no trainers associated with this center.</p>
+    </div>
+  } @else {
+    <div class="trainers-grid">
+      @for (trainer of associatedTrainers(); track trainer.id) {
+        <article class="trainer-card">
+          <div class="trainer-header">
+            <h3>{{ trainer.name }}</h3>
+            <span
+              class="status"
+              [class.active]="trainer.accreditationStatus === 'Active'"
+              [class.inactive]="trainer.accreditationStatus === 'Inactive'">
+              {{ trainer.accreditationStatus }}
+            </span>
+          </div>
+
+          <div class="trainer-details">
+            <div class="detail-item">
+              <span class="detail-label">Specialization</span>
+              <p>{{ trainer.specialization }}</p>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">Accreditation Date</span>
+              <p>{{ trainer.accreditationDate || 'Not Available' }}</p>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

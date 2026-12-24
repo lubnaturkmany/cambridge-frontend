@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
 import {
   FormGroup,
   FormControl,
@@ -21,6 +21,19 @@ export class ManageTrainers {
   private centerService = inject(TrainingCenterService);
   trainers = this.trainerService.trainers;
   centers = this.centerService.centers;
+
+  activeTrainers = computed (() =>
+    this.trainers().filter(
+      trainer => trainer.accreditationStatus === 'Active'
+    ).length
+  );
+
+  inactiveTrainers = computed(() =>
+    this.trainers().filter(
+      trainer => trainer.accreditationStatus === 'Inactive'
+    ).length
+);
+
   showForm = false;
   isEditing = false;
   editingId: number | null = null;
@@ -54,7 +67,6 @@ export class ManageTrainers {
       accreditationDate: ''
     });
     this.showForm = true;
-    this.scrollToForm();
   }
 
   editTrainer(trainer: Trainer): void {
@@ -68,7 +80,6 @@ export class ManageTrainers {
       accreditationDate: trainer.accreditationDate
     });
     this.showForm = true;
-    this.scrollToForm();
   }
 
   onSubmit(): void {
@@ -129,13 +140,4 @@ closeForm(): void {
       accreditationDate: ''
     });
   }
-
-  scrollToForm(): void {
-  setTimeout(() => {
-    document.getElementById('trainer-form')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-  }, 0);
-}
 }

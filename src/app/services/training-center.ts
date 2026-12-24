@@ -34,7 +34,6 @@ export class TrainingCenterService {
   findCenterById(id: number): TrainingCenter | undefined {
     return this.centers().find(center => center.id === id);
   }
-
   // add center
   addCenter(center: TrainingCenter): void {
     this.centersState.update(centers => [
